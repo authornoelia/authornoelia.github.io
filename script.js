@@ -348,11 +348,10 @@ if (reviewTrack && reviewPrev && reviewNext && reviewDots.length) {
     cancelAnimation();
     resetZoom();
     showPage(0);
-    if (!motion.matches) {
-      book.classList.add("opening");
-      busy = true;
-      refreshControls();
-    }
+
+    dialog.showModal();
+    document.body.classList.add("reader-open");
+}
     dialog.showModal();
     document.body.classList.add("reader-open");
     if (!motion.matches) animate("opening", 1120);
