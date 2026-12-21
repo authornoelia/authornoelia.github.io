@@ -136,6 +136,10 @@ t56: "October 2026",
 t57: "Book Signing at Aranfaybo Bookshop",
 t58: "Las Palmas de Gran Canaria",
 t59: "November 2026",
+t60: "December 2026",
+t61: "Book signing in Teror",
+t62: "Teror, Gran Canaria"
+
 
   }
 };
