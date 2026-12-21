@@ -348,13 +348,8 @@ if (reviewTrack && reviewPrev && reviewNext && reviewDots.length) {
     cancelAnimation();
     resetZoom();
     showPage(0);
-
     dialog.showModal();
     document.body.classList.add("reader-open");
-}
-    dialog.showModal();
-    document.body.classList.add("reader-open");
-    if (!motion.matches) animate("opening", 1120);
   }
   function goTo(index) {
     if (!dialog.open || busy || index === page || index < 0 || index > 1) return;
