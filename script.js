@@ -8,7 +8,7 @@ const traducciones = {
     previousPage: "Previous",
     nextPage: "Turn page",
     mapPage: "Map of the Kingdom of Agolea",
-    prologuePage: "Prologue · first page",
+    prologuePage: "Prologue",
     zoomPages: "Enlarge pages",
     shrinkPages: "Reduce pages",
     t1: "Home",
