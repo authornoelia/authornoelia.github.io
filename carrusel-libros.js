@@ -400,7 +400,7 @@
           <a class="boton primary" href="https://www.amazon.es/dp/B0HXHQZQSH" target="_blank" rel="noopener noreferrer">Paperback</a>
           <a class="boton secondary english-hero-synopsis" href="#tale-of-lilies">Read synopsis</a>
         </div>
-        <p class="kindle-availability"><a class="kindle-mention" href="https://amzn.eu/d/06IBUr27" target="_blank" rel="noopener noreferrer" aria-label="Tale of Lilies · Available in Kindle+">Available in <strong>Kindle+</strong></a></p>
+        <p class="kindle-availability"><a class="kindle-mention" href="https://amzn.eu/d/06IBUr27" target="_blank" rel="noopener noreferrer" aria-label="Tale of Lilies · Available on Kindle+">Available on <strong>Kindle+</strong></a></p>
       </div>`;
     const refreshedCover = "images/tale-of-lilies.webp?v=2";
     if (englishCover) englishCover.src = refreshedCover;
@@ -440,7 +440,7 @@
     if (lowerPurchase && !document.querySelector("#tale-of-lilies .kindle-availability")) {
       const note = document.createElement("p");
       note.className = "kindle-availability";
-      note.innerHTML = '<a class="kindle-mention" href="https://amzn.eu/d/06IBUr27" target="_blank" rel="noopener noreferrer" aria-label="Tale of Lilies · Available in Kindle+">Available in <strong>Kindle+</strong></a>';
+      note.innerHTML = '<a class="kindle-mention" href="https://amzn.eu/d/06IBUr27" target="_blank" rel="noopener noreferrer" aria-label="Tale of Lilies · Available on Kindle+">Available on <strong>Kindle+</strong></a>';
       lowerPurchase.insertAdjacentElement("afterend", note);
     }
 
