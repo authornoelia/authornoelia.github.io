@@ -183,6 +183,46 @@
     book.addEventListener("touchcancel", () => { touchStart = null; });
     return dialog;
   }
+  function mirrorEnglishSection() {
+    const section = document.querySelector("#tale-of-lilies");
+    if (!section || section.classList.contains("novel-layout-en")) return;
+
+    // Retain the author's current English synopsis and purchase URLs.
+    const synopsis = section.querySelector(".synopsis");
+    const purchases = section.querySelector(".purchase-links");
+    if (!synopsis || !purchases) return;
+    const kindle = section.querySelector(".kindle-availability");
+    const localNote = section.querySelector(".nota-canarias");
+
+    const story = document.createElement("div");
+    story.className = "novel-story";
+    const storyTitle = document.createElement("h3");
+    storyTitle.textContent = "Synopsis";
+    // The old quotation is replaced by the author's newly chosen quotation.
+    synopsis.querySelectorAll("blockquote").forEach(quote => quote.remove());
+    story.append(storyTitle, synopsis);
+
+    const quote = document.createElement("div");
+    quote.className = "novel-quote";
+    const genre = document.createElement("p");
+    genre.className = "eyebrow";
+    genre.textContent = "Romantic fantasy";
+    const quoteHeading = document.createElement("h2");
+    quoteHeading.id = "english-book-title";
+    quoteHeading.textContent = "“I would have looked for you.”";
+    quote.append(genre, quoteHeading, purchases);
+    if (kindle) quote.append(kindle);
+    if (localNote) quote.append(localNote);
+
+    // Mirror the same two-column layout. The cover remains exclusively in the hero.
+    section.classList.remove("english-band");
+    section.classList.add("novel-layout", "novel-layout-en");
+    section.removeAttribute("aria-labelledby");
+    section.setAttribute("aria-label", "Tale of Lilies — English edition");
+    section.lang = "en";
+    section.replaceChildren(story, quote);
+  }
+
   function init() {
     const hero = document.querySelector(".hero");
     const spanish = hero && hero.querySelector(".hero-inner");
@@ -272,6 +312,22 @@
       .kindle-mention strong { font-size:1.05rem; font-weight:600; letter-spacing:0; }
       .kindle-mention:hover { text-decoration:underline; text-underline-offset:3px; }
       .kindle-mention:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+      /* Mirror the original Cuento de Lirios layout, without a dividing line. */
+      #tale-of-lilies.novel-layout-en {
+        grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);
+        margin-top:clamp(54px,7vw,100px);
+        padding:0;
+        border:0;
+        align-items:center;
+      }
+      #tale-of-lilies.novel-layout-en .novel-story,
+      #tale-of-lilies.novel-layout-en .novel-quote { min-width:0; }
+      #tale-of-lilies.novel-layout-en .kindle-availability { justify-content:center; }
+      #tale-of-lilies.novel-layout-en .kindle-mention { color:#e4c9ef; }
+      #tale-of-lilies.novel-layout-en .nota-canarias { text-align:center; }
+      @media(max-width:600px) {
+        #tale-of-lilies.novel-layout-en { grid-template-columns:minmax(0,1fr); margin-top:48px; }
+      }
       .hero-editions .english-hero-actions { flex-wrap:wrap; gap:9px; }
       .hero-editions .english-hero-actions .boton { padding-inline:clamp(12px,1.35vw,22px); }
       .hero-editions .edition-arrow { position:absolute; top:50%; transform:translateY(-50%);
@@ -387,6 +443,8 @@
       note.innerHTML = '<a class="kindle-mention" href="https://amzn.eu/d/06IBUr27" target="_blank" rel="noopener noreferrer" aria-label="Tale of Lilies · Available in Kindle+">Available in <strong>Kindle+</strong></a>';
       lowerPurchase.insertAdjacentElement("afterend", note);
     }
+
+    mirrorEnglishSection();
 
     spanish.classList.add("edition-slide", "edition-slide-es", "is-current");
     spanish.setAttribute("role", "group");
