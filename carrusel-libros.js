@@ -325,6 +325,17 @@
       #tale-of-lilies.novel-layout-en .kindle-availability { justify-content:center; }
       #tale-of-lilies.novel-layout-en .kindle-mention { color:#e4c9ef; }
       #tale-of-lilies.novel-layout-en .nota-canarias { text-align:center; }
+      /* Explicit edition labels immediately above the corresponding purchase buttons. */
+      .novel-quote .edition-section-label {
+        margin:22px 0 0;
+        color:#eed9fb;
+        font:400 clamp(1.05rem,1.6vw,1.38rem)/1.35 var(--section-type,Georgia,serif);
+        letter-spacing:.045em; text-transform:uppercase; text-align:center;
+      }
+      .novel-quote .edition-section-label + .purchase-links { margin-top:10px; }
+      @media(max-width:600px) {
+        .novel-quote .edition-section-label { margin-top:18px; font-size:1.16rem; }
+      }
       @media(max-width:600px) {
         #tale-of-lilies.novel-layout-en { grid-template-columns:minmax(0,1fr); margin-top:48px; }
       }
@@ -446,6 +457,23 @@
 
     mirrorEnglishSection();
 
+    // Name each edition independently of the visitor's language.
+    const editionLabels = [
+      { id:"cuento-de-lirios", es:"Edición en español", en:"Spanish edition" },
+      { id:"tale-of-lilies", es:"Edición en inglés", en:"English edition" }
+    ].map(edition => {
+      const group = document.querySelector("#" + edition.id + " .novel-quote");
+      const purchase = group?.querySelector(".purchase-links");
+      if (!group || !purchase) return null;
+      let label = group.querySelector(".edition-section-label");
+      if (!label) {
+        label = document.createElement("p");
+        label.className = "edition-section-label";
+        purchase.insertAdjacentElement("beforebegin", label);
+      }
+      return {...edition, label};
+    }).filter(Boolean);
+
     spanish.classList.add("edition-slide", "edition-slide-es", "is-current");
     spanish.setAttribute("role", "group");
     spanish.setAttribute("aria-label", "Cuento de Lirios");
@@ -484,6 +512,10 @@
     const INTERVAL = 12000;
     function language() {
       const en = document.documentElement.lang === "en";
+      editionLabels.forEach(({label, es, en:englishText}) => {
+        label.textContent = en ? englishText : es;
+        label.lang = en ? "en" : "es";
+      });
       hero.setAttribute("aria-label", en ? "Featured editions" : "Ediciones destacadas");
       controls.setAttribute("aria-label", en ? "Carousel controls" : "Controles del carrusel");
       previous.setAttribute("aria-label", en ? "Previous edition" : "Edición anterior");
